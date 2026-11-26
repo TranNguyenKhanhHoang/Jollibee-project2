@@ -165,10 +165,6 @@ include "include/header.inc";
                     }
                 ?>
 
-<<<<<<< HEAD
-=======
-                
->>>>>>> 6f5bb2d4669e3a0c2e7abfeb6c51f7214f6601dc
             </div>
         </section>
 
