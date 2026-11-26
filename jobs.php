@@ -3,7 +3,7 @@
 <?php
 $pageTitle = "NovaCart | jobs";
 $pageStylesheet = "styles/jobstyles.css"; 
-include "includes/header.inc";
+include "include/header.inc";
 
 ?>
 
@@ -47,7 +47,7 @@ include "includes/header.inc";
 </head>
 
 <body>
-    <?php include 'includes/nav.inc'; ?>
+    <?php include 'include/nav.inc'; ?>
 
     <!-- ================= PAGE HERO BANNER ================= -->
     <section class="page-banner">
@@ -125,7 +125,7 @@ include "includes/header.inc";
 
             <div class="card-job">
                 <?php
-                    require_once "includes/settings.php";
+                    require_once "settings.php";
                     mysqli_report(MYSQLI_REPORT_OFF);
                     $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
@@ -165,6 +165,10 @@ include "includes/header.inc";
                     }
                 ?>
 
+<<<<<<< HEAD
+=======
+                
+>>>>>>> 6f5bb2d4669e3a0c2e7abfeb6c51f7214f6601dc
             </div>
         </section>
 
@@ -184,4 +188,4 @@ include "includes/header.inc";
 </body>
 
 </html>
-<?php include 'includes/footer.inc';?>
+<?php include 'include/footer.inc';?>

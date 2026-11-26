@@ -1,7 +1,7 @@
 <?php
 $pageTitle = "NovaCart | Home";
-include "includes/header.inc" ;
-include 'includes/nav.inc';
+include "include/header.inc" ;
+include 'include/nav.inc';
 
 ?>
 
@@ -208,4 +208,4 @@ include 'includes/nav.inc';
 
 </main>
 
-<?php include "includes/footer.inc"; ?>
+<?php include "include/footer.inc"; ?>
