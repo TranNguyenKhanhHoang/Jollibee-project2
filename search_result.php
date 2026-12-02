@@ -23,12 +23,18 @@ function jobMatchesSearch($job, $searchTerm)
     $normalizedJob = strtolower(preg_replace('/[^a-z0-9]+/i', ' ', $jobText));
     $compactSearch = str_replace(' ', '', trim($normalizedSearch));
     $compactJob = str_replace(' ', '', trim($normalizedJob));
-    $compactTitle = str_replace(' ', '', strtolower(preg_replace('/[^a-z0-9]+/i', ' ', isset($job['title']) ? $job['title'] : '')));
+    $normalizedTitle = strtolower(preg_replace('/[^a-z0-9]+/i', ' ', isset($job['title']) ? $job['title'] : ''));
+    $titleWords = preg_split('/\s+/', trim($normalizedTitle), -1, PREG_SPLIT_NO_EMPTY);
     $compactReference = str_replace(' ', '', strtolower(preg_replace('/[^a-z0-9]+/i', ' ', isset($job['reference_number']) ? $job['reference_number'] : '')));
 
-    // Match short abbreviations only in titles and reference codes to avoid unrelated text matches.
+    // Match short abbreviations only at the start of title words or reference codes to avoid false mid-word matches (e.g., "pl" in "application").
     if ($compactSearch !== '' && strlen($compactSearch) <= 3 && strpos($normalizedSearch, ' ') === false) {
-        if (strpos($compactTitle, $compactSearch) !== false || strpos($compactReference, $compactSearch) === 0) {
+        foreach ($titleWords as $titleWord) {
+            if (strpos($titleWord, $compactSearch) === 0) {
+                return true;
+            }
+        }
+        if (strpos($compactReference, $compactSearch) === 0) {
             return true;
         }
         return false;
@@ -279,5 +285,3 @@ include "include/header.inc";
     <?php include 'include/footer.inc'; ?>
 </body>
 </html>
-
-
