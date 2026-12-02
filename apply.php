@@ -1,4 +1,18 @@
 <?php
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+$isLoggedIn =
+    !empty($_SESSION["user"]) ||
+    (($_SESSION["role"] ?? "") === "admin");
+
+if (!$isLoggedIn) {
+    $_SESSION["redirect_after_login"] = "apply.php";
+    header("Location: login.php");
+    exit();
+}
+
 $pageTitle = "NovaCart | Apply";
 $pageStylesheet = "styles/applystyle.css"; 
 include "include/header.inc";
