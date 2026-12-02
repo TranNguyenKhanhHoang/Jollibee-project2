@@ -3,6 +3,7 @@ include("include/auth.inc");
 require_once("settings.php");
 
 $pageTitle = "Manage EOIs";
+$pageStylesheet = "styles/managestyle.css";
 include("include/header.inc");
 include("include/nav.inc");
 
@@ -121,7 +122,7 @@ if ($stmt) {
     $errors[] = "The EOI search could not be prepared.";
 }
 ?>
-
+<main class="manage-page">
     <h2>Manage Applications</h2>
 
     <?php foreach ($messages as $message): ?>
@@ -133,7 +134,7 @@ if ($stmt) {
 
     <section>
         <h3>Search and sort EOIs</h3>
-        <form method="get" action="manage.php">
+        <form class="manage-filter-form" method="get" action="manage.php">
             <label for="jobref">Job reference</label>
             <input id="jobref" name="jobref" type="text" maxlength="5" value="<?= eoi_h($jobref) ?>">
 
@@ -163,7 +164,7 @@ if ($stmt) {
 
     <section>
         <h3>Delete EOIs by job reference</h3>
-        <form method="post" action="manage.php">
+        <form class="manage-delete-form" method="post" action="manage.php">
             <input type="hidden" name="action" value="delete_job">
             <label for="delete_jobref">Job reference</label>
             <input id="delete_jobref" name="delete_jobref" type="text" maxlength="5" required>
@@ -198,7 +199,7 @@ if ($stmt) {
                             <td><?= eoi_h($row["lastname"]) ?></td>
                             <td><?= eoi_h($row["status"]) ?></td>
                             <td>
-                                <form method="post" action="manage.php">
+                                <form class="manage-status-form" method="post" action="manage.php">
                                     <input type="hidden" name="action" value="update_status">
                                     <input type="hidden" name="EOInumber" value="<?= eoi_h($row["EOInumber"]) ?>">
                                     <label class="visually-hidden" for="status-<?= eoi_h($row["EOInumber"]) ?>">New status for EOI <?= eoi_h($row["EOInumber"]) ?></label>
@@ -222,7 +223,8 @@ if ($stmt) {
 if ($result) mysqli_free_result($result);
 if ($stmt) mysqli_stmt_close($stmt);
 ?>
-<p><a href="logout.php">Logout</a></p>
+<p class="manage-logout"><a href="logout.php">Logout</a></p>
+</main>
 <?php
 include("include/footer.inc");
 ?>
