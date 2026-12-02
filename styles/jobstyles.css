@@ -350,102 +350,349 @@ main::after {
 
 
 
-/* ================= JOB SEARCH ================= */
+/* ================= PAGE HERO BANNER ================= */
+section.page-banner {
+    width: 100%;
+    margin: 0;
+    padding: 60px 20px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(120deg, #004d35 0%, #006241 65%, #168264 100%);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.page-banner .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-banner h1 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.page-banner p {
+    margin: 0;
+    color: #d4e9e2;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* ================= JOB SEARCH FILTER BAR ================= */
 .page-banner .job-search {
     display: flex;
     justify-content: center;
-    padding-top: 24px;
+    padding-top: 22px;
 }
 
+/* Compact the search bar so it does not overpower the jobs banner. */
 .search-container {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: min(90%, 600px);
-    min-height: 50px;
-    padding: 6px 7px 6px 16px;
+    gap: 0;
+    width: min(94%, 820px);
+    min-height: 58px;
+    padding: 6px;
     background: #ffffff;
     border: 1px solid #c8d8d1;
-    border-radius: 100px;
-
+    border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
 }
 
-.search-container img {
+/* Keep the filter, keyword field, and submit button aligned as one search control. */
+.page-banner .search-container {
+    overflow: visible;
+}
+
+.search-category-wrap {
+    position: relative;
+    flex: 0 0 210px;
+    width: 210px;
+    height: 44px;
+    border-right: 1px solid #e1e9e5;
+    box-sizing: border-box;
+}
+
+/* Show the same filter title even after the native select value changes. */
+.search-category-label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    z-index: 1;
+    color: #1e3932;
+    font: inherit;
+    font-size: 0.94rem;
+    line-height: 1;
+    pointer-events: none;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.search-category {
     display: block;
-    width: 30px;
-    height: 30px;
-   
+    width: 100%;
+    height: 100%;
+    padding: 0 34px 0 14px;
+    color: transparent;
+    background-color: transparent;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #006241 50%),
+        linear-gradient(135deg, #006241 50%, transparent 50%);
+    background-position:
+        calc(100% - 18px) 19px,
+        calc(100% - 13px) 19px;
+    background-repeat: no-repeat;
+    background-size: 5px 5px, 5px 5px;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 0.94rem;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep native dropdown options readable even though the closed select text is hidden. */
+.search-category option {
+    color: #1e3932;
+    background: #ffffff;
+}
+
+/* Give the department filter a subtle hover state while keeping the fixed label visible. */
+.search-category-wrap:hover .search-category-label {
+    color: #004d35;
 }
 
 .search-container input[type="search"] {
-    flex: 1;
+    flex: 1 1 auto;
+    width: 100%;
     min-width: 0;
-    height: 42px;
-    padding: 0 4px;
+    height: 44px;
+    margin-right: 10px;
+    padding: 0 16px;
     color: #1e3932;
     background: transparent;
     border: 0;
     outline: 0;
     font: inherit;
-    font-size: 1rem;
+    font-size: 0.96rem;
+    box-sizing: border-box;
 }
 
 .search-container input[type="search"]::placeholder {
     color: #71817b;
+    opacity: 1;
 }
 
-/* search button */
-
 .search-container button {
-    height: 42px;
-    padding: 0 22px;
+    display: inline-flex;
+    flex: 0 0 132px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 132px;
+    height: 44px;
+    padding: 0 14px;
     color: #ffffff;
     background: #006241;
     border: 0;
     border-radius: 999px;
     font: inherit;
+    font-size: 0.94rem;
     font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
-   
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-container button:active {
+    background: #003f2d;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.16);
 }
 
 .search-container button:hover {
     background: #004d35;
+    box-shadow: 0 4px 12px rgba(0, 77, 53, 0.2);
 }
 
+/* Draw a stable magnifying glass so the button icon does not jump or show an image box. */
+.search-button-icon {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-right: 2px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
 
+.search-button-icon::after {
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    width: 7px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    content: "";
+    transform: rotate(45deg);
+}
 
+.search-container input[type="search"]:focus-visible,
+.search-container select:focus-visible,
+.search-container button:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px rgba(0, 98, 65, 0.5);
+}
+
+/* Keep the focus highlight inside each control so it cannot touch its neighbor. */
+.search-container input[type="search"]:focus-visible,
+.search-container select:focus-visible {
+    border-radius: 12px;
+}
+
+.search-container button:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+/* Keeps form labels available to screen readers without changing the visual layout. */
 .visually-hidden {
     position: absolute;
     width: 1px;
     height: 1px;
+    padding: 0;
     margin: -1px;
     overflow: hidden;
+    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
 }
 
-@media (max-width: 480px) {
-    .page-banner .job-search {
-        padding-top: 20px;
+/* Keep the banner and filter aligned as the screen gets narrower. */
+@media (max-width: 992px) {
+    section.page-banner {
+        padding: 50px 18px;
+    }
+
+    .page-banner h1 {
+        font-size: 2.3rem;
     }
 
     .search-container {
-        gap: 8px;
-        padding: 6px 7px 6px 12px;
+        width: min(100%, 820px);
+    }
+}
+
+/* Place the category on its own row on tablets while keeping the search button visible. */
+@media (max-width: 768px) {
+    section.page-banner {
+        padding: 42px 18px;
     }
 
-    .search-container img {
-        width: 26px;
-        height: 26px;
+    .page-banner h1 {
+        font-size: 2rem;
+    }
+
+    .page-banner p {
+        font-size: 1rem;
+    }
+
+    .search-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        width: 100%;
+        padding: 6px;
+        border-radius: 20px;
+    }
+
+    .search-category-wrap {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 42px;
+        border-right: 0;
+        border-bottom: 1px solid #e1e9e5;
     }
 
     .search-container input[type="search"] {
-        font-size: 0.92rem;
+        grid-column: 1;
+        height: 42px;
+        padding: 0 12px;
     }
 
     .search-container button {
-        height: 40px;
-        padding: 0 15px;
+        grid-column: 2;
+        width: 132px;
+        height: 42px;
     }
+
+}
+
+/* Stack controls on small screens so none of the text or button gets clipped. */
+@media (max-width: 480px) {
+    section.page-banner {
+        padding: 36px 15px;
+    }
+
+    .page-banner .container {
+        width: 100%;
+    }
+
+    .page-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .page-banner .job-search {
+        padding-top: 18px;
+    }
+
+    .search-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        border-radius: 18px;
+    }
+
+    .search-category-wrap,
+    .search-container input[type="search"],
+    .search-container button {
+        grid-column: 1;
+        width: 100%;
+        height: 40px;
+    }
+
+    .search-category-wrap {
+        border: 1px solid #e1e9e5;
+        border-radius: 999px;
+    }
+
+    .search-category {
+        background-position:
+            calc(100% - 18px) 18px,
+            calc(100% - 13px) 18px;
+    }
+
+    .search-container input[type="search"] {
+        padding: 0 12px;
+        border: 1px solid #e1e9e5;
+        border-radius: 999px;
+        margin-right: 0;
+    }
+
+    .search-container button {
+        flex-basis: auto;
+    }
+
 }
