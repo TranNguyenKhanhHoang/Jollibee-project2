@@ -1,0 +1,231 @@
+.manage-page {
+    width: min(94%, 1200px);
+    margin: 36px auto 56px;
+    color: #1e3932;
+}
+
+.manage-page h2 {
+    margin: 0 0 26px;
+    color: #006241;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.manage-page section {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #dce7e1;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(30, 57, 50, .07);
+}
+
+.manage-page section h3 {
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e1e8e4;
+    color: #006241;
+    font-size: 1.15rem;
+}
+
+.manage-filter-form,
+.manage-delete-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 16px;
+}
+
+.manage-filter-form label,
+.manage-delete-form > label:not(:has(input[type="checkbox"])) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #29483e;
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.manage-page input[type="text"],
+.manage-page select {
+    min-height: 42px;
+    padding: 8px 11px;
+    border: 1px solid #cbd9d2;
+    border-radius: 8px;
+    color: #1e3932;
+    background: #fff;
+    font: inherit;
+}
+
+.manage-page input[type="text"]:focus,
+.manage-page select:focus {
+    border-color: #006241;
+    outline: 3px solid rgba(0, 98, 65, .14);
+}
+
+.manage-page button,
+.manage-page .manage-filter-form > a {
+    min-height: 42px;
+    padding: 9px 17px;
+    border: 1px solid #006241;
+    border-radius: 24px;
+    color: #fff;
+    background: #006241;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.manage-page button:hover,
+.manage-page .manage-filter-form > a:hover {
+    background: #004d35;
+}
+
+.manage-page .manage-filter-form > a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.manage-delete-form > label:has(input[type="checkbox"]) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    flex-basis: 100%;
+    font-weight: 400;
+}
+
+.manage-page input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #006241;
+}
+
+.success-message,
+.error-message {
+    margin: 12px 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+}
+
+.success-message {
+    border: 1px solid #a8d5bc;
+    color: #145c38;
+    background: #eaf6ee;
+}
+
+.error-message {
+    border: 1px solid #efb8bd;
+    color: #842029;
+    background: #f8d7da;
+}
+
+.manage-page section:last-of-type {
+    overflow-x: auto;
+}
+
+.manage-page table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.manage-page th,
+.manage-page td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e1e8e4;
+    vertical-align: middle;
+}
+
+.manage-page th {
+    color: #fff;
+    background: #006241;
+    font-size: .9rem;
+}
+
+.manage-page tbody tr:nth-child(even) {
+    background: #f4f7f5;
+}
+
+.manage-page tbody tr:hover {
+    background: #eaf4ef;
+}
+
+.manage-status-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 190px;
+}
+
+.manage-status-form select {
+    min-height: 36px;
+}
+
+.manage-status-form button {
+    min-height: 36px;
+    padding: 6px 13px;
+}
+
+.manage-logout {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.manage-logout a {
+    color: #006241;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.manage-logout a:hover {
+    text-decoration: underline;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+    .manage-page {
+        width: 94%;
+        margin-top: 24px;
+    }
+
+    .manage-page section {
+        padding: 18px;
+    }
+
+    .manage-filter-form,
+    .manage-delete-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .manage-filter-form label,
+    .manage-delete-form > label,
+    .manage-filter-form input,
+    .manage-filter-form select,
+    .manage-delete-form input[type="text"] {
+        width: 100%;
+    }
+
+    .manage-delete-form > label:has(input[type="checkbox"]) {
+        width: auto;
+    }
+
+    .manage-page button,
+    .manage-page .manage-filter-form > a {
+        justify-content: center;
+    }
+
+    .manage-page table {
+        min-width: 760px;
+    }
+}
