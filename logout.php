@@ -1,11 +1,11 @@
 <?php
-
 session_start();
 
-session_destroy();
+$_SESSION = [];
+session_regenerate_id(true);
 
-header("Location: login.php");
+$_SESSION["flash_success"] = "You have logged out successfully.";
 
+header("Location: index.php");
 exit();
-
 ?>

@@ -1,4 +1,23 @@
 <?php
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+$isAdmin = !empty($_SESSION["loggedin"])
+    && $_SESSION["loggedin"] === true;
+
+$isRegularUser = !empty($_SESSION["user"]);
+
+$accountName = "";
+if ($isAdmin) {
+    $accountName = (string)($_SESSION["username"] ?? "Admin");
+} elseif ($isRegularUser) {
+    $accountName = (string)$_SESSION["user"];
+}
+
+$flashSuccess = (string)($_SESSION["flash_success"] ?? "");
+unset($_SESSION["flash_success"]);
+
 $pageTitle = "NovaCart | Home";
 include "include/header.inc" ;
 include 'include/nav.inc';
@@ -6,6 +25,39 @@ include 'include/nav.inc';
 ?>
 
 <main>
+
+<?php if ($flashSuccess !== "" || $isAdmin || $isRegularUser): ?>
+    <div class="home-account">
+        <?php if ($flashSuccess !== ""): ?>
+            <p class="account-message" role="status">
+                <?= htmlspecialchars($flashSuccess, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?>
+            </p>
+        <?php endif; ?>
+
+        <?php if ($isAdmin): ?>
+            <span>
+                Welcome, <strong><?= htmlspecialchars($accountName, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></strong>
+            </span>
+            <a href="manage.php">Manage EOIs</a>
+            <a href="logout.php">Logout</a>
+
+        <?php elseif ($isRegularUser): ?>
+            <span>
+                Logged in as <strong><?= htmlspecialchars($accountName, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></strong>
+            </span>
+            <a href="logout.php">Logout</a>
+
+        <?php else: ?>
+            <a href="login.php">Login</a>
+            <a href="signup.php">Sign Up</a>
+        <?php endif; ?>
+    </div>
+<?php else: ?>
+    <div class="home-account">
+        <a href="login.php">Login</a>
+        <a href="signup.php">Sign Up</a>
+    </div>
+<?php endif; ?>
 
     <!-- Hero -->
     <section class="hero">
