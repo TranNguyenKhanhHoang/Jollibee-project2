@@ -40,6 +40,14 @@ function jobMatchesSearch($job, $searchTerm)
     }
 
     $searchWords = preg_split('/\s+/', trim($normalizedSearch), -1, PREG_SPLIT_NO_EMPTY);
+
+    // Ignore very short words such as "or" or "1" because they match almost anything.
+    $searchWords = array_values(array_filter($searchWords, function ($word) {
+        return strlen($word) > 2;
+    }));
+    if (empty($searchWords)) {
+        return false;
+    }
     $jobWords = preg_split('/\s+/', trim($normalizedJob), -1, PREG_SPLIT_NO_EMPTY);
 
     // Each typed word must match, with Levenshtein distance allowing small typos.
@@ -55,7 +63,7 @@ function jobMatchesSearch($job, $searchTerm)
             if (strlen($searchWord) > 2) {
                 $maxDistance = strlen($searchWord) <= 4 ? 1 : 2;
                 if (abs(strlen($jobWord) - strlen($searchWord)) <= $maxDistance
-                    && levenshtein($searchWord, $jobWord) <= $maxDistance) {
+&& levenshtein($searchWord, $jobWord) <= $maxDistance) {
                     $wordMatches = true;
                     break;
                 }
@@ -110,8 +118,7 @@ include "include/header.inc";
                     <label class="visually-hidden" for="job_title">Search jobs by title or description</label>
                     <input type="search" id="job_title" name="job_title" placeholder="Job title or keyword"
                         value="<?php echo htmlspecialchars($selectedTitle, ENT_QUOTES, 'UTF-8'); ?>">
-
-                    <button type="submit">
+<button type="submit">
                         <span class="search-button-icon" aria-hidden="true"></span>
                         <span>Search</span>
                     </button>
@@ -179,7 +186,7 @@ include "include/header.inc";
             <div class="card-job">
                 <?php
                     require_once "settings.php";
-                    mysqli_report(MYSQLI_REPORT_OFF);
+mysqli_report(MYSQLI_REPORT_OFF);
                     $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
                     if ($conn) {
@@ -227,7 +234,7 @@ include "include/header.inc";
                                 );
 
                                 $defaultResponsibilities = isset($responsibilityDefaults[$jobCode]) ? $responsibilityDefaults[$jobCode] : array('Not specified yet', 'Not specified yet');
-                                $responsibility1 = !empty($row['responsibility_1']) ? $row['responsibility_1'] : $defaultResponsibilities[0];
+$responsibility1 = !empty($row['responsibility_1']) ? $row['responsibility_1'] : $defaultResponsibilities[0];
                                 $responsibility2 = !empty($row['responsibility_2']) ? $row['responsibility_2'] : $defaultResponsibilities[1];
                                 $skill1 = !empty($row['skill_1']) ? $row['skill_1'] : 'Not specified yet';
                                 $skill2 = !empty($row['skill_2']) ? $row['skill_2'] : 'Not specified yet';
@@ -269,8 +276,7 @@ include "include/header.inc";
                 ?>
             </div>
         </section>
-
-        <!-- Recruitment Process -->
+<!-- Recruitment Process -->
         <section class="rp">
             <h2>Recruitment Process</h2>
             <ol>
