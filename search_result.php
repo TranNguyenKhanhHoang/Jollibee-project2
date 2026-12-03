@@ -46,6 +46,14 @@ function jobMatchesSearch($job, $searchTerm)
     }
 
     $searchWords = preg_split('/\s+/', trim($normalizedSearch), -1, PREG_SPLIT_NO_EMPTY);
+
+    // Ignore very short words such as "or" or "1" because they match almost anything.
+    $searchWords = array_values(array_filter($searchWords, function ($word) {
+        return strlen($word) > 2;
+    }));
+    if (empty($searchWords)) {
+        return false;
+    }
     $jobWords = preg_split('/\s+/', trim($normalizedJob), -1, PREG_SPLIT_NO_EMPTY);
 
     // Each typed word must match, with Levenshtein distance allowing small typos.
@@ -56,7 +64,7 @@ function jobMatchesSearch($job, $searchTerm)
             if (strpos($jobWord, $searchWord) !== false) {
                 $wordMatches = true;
                 break;
-            }
+}
 
             if (strlen($searchWord) > 2) {
                 $maxDistance = strlen($searchWord) <= 4 ? 1 : 2;
@@ -144,7 +152,7 @@ if ($hasSearchCriteria && !$isRecruitmentProcess) {
 
         mysqli_close($conn);
     } else {
-        $databaseError = true;
+$databaseError = true;
     }
 }
 
@@ -198,7 +206,7 @@ include "include/header.inc";
             <section class="rp search-results-process">
                 <h2>Recruitment Process</h2>
                 <ol>
-                    <?php foreach ($recruitmentSteps as $step): ?>
+<?php foreach ($recruitmentSteps as $step): ?>
                         <li><?php echo htmlspecialchars($step, ENT_QUOTES, 'UTF-8'); ?></li>
                     <?php endforeach; ?>
                 </ol>
@@ -242,7 +250,7 @@ include "include/header.inc";
 
                             $defaultResponsibilities = isset($responsibilityDefaults[$jobCode]) ? $responsibilityDefaults[$jobCode] : array('Not specified yet', 'Not specified yet');
                             $responsibility1 = !empty($row['responsibility_1']) ? $row['responsibility_1'] : $defaultResponsibilities[0];
-                            $responsibility2 = !empty($row['responsibility_2']) ? $row['responsibility_2'] : $defaultResponsibilities[1];
+$responsibility2 = !empty($row['responsibility_2']) ? $row['responsibility_2'] : $defaultResponsibilities[1];
                             $skill1 = !empty($row['skill_1']) ? $row['skill_1'] : 'Not specified yet';
                             $skill2 = !empty($row['skill_2']) ? $row['skill_2'] : 'Not specified yet';
                             $requirementsHeading = $jobCode === 'UX102' ? 'Requirements:' : 'Requirements & Framework:';
