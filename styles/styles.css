@@ -315,3 +315,30 @@ footer a:hover {
     }
 
 }
+
+.home-account {
+    width: 90%;
+    max-width: 1200px;
+    margin: 12px auto 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.home-account a {
+    color: #006241;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.home-account a:hover {
+    text-decoration: underline;
+}
+
+.account-message {
+    margin: 0 auto 0 0;
+    color: #176b43;
+    font-weight: 600;
+}
