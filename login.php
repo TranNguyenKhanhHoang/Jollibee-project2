@@ -103,7 +103,7 @@ include "include/nav.inc";
 
             <p>
                 <button type="submit" class="btn">Login</button>
-            </p>
+</p>
         </form>
 
         <p>No account yet? <a href="signup.php">Sign up</a></p>
