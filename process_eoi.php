@@ -30,13 +30,7 @@ $genders = ["Female", "Male", "Other", "Prefer not to say"];
 $states = ["VIC", "NSW", "QLD", "NT", "WA", "SA", "TAS", "ACT"];
 $allowedSkills = ["HTML5", "CSS3", "JavaScript", "Responsive design", "Accessibility", "Figma", "User research", "SEO/SEM", "Social media marketing", "Analytics"];
 
-$allowedJobrefs = ["FE102", "UX102", "PL102"];
-
-if (!in_array(strtoupper($jobref), $allowedJobrefs, true)) {
-    $errors[] = "Job reference must contain exactly 5 letters or numbers.";
-} else {
-    $jobref = strtoupper($jobref);
-}
+if (!preg_match("/^[A-Za-z0-9]{5}$/", $jobref)) $errors[] = "Job reference must contain exactly 5 letters or numbers.";
 if (!in_array($position, $positions, true)) $errors[] = "Select a valid position.";
 if ($firstname === "" || strlen($firstname) > 20 || !preg_match("/^[A-Za-z]+$/", $firstname)) $errors[] = "First name is required and must contain up to 20 letters.";
 if ($lastname === "" || strlen($lastname) > 20 || !preg_match("/^[A-Za-z]+$/", $lastname)) $errors[] = "Last name is required and must contain up to 20 letters.";
